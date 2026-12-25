@@ -1,219 +1,207 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PortfoyX v1.2.0 — Emlak Ofisleri İçin Masaüstü Portföy ve Sözleşme Yönetimi</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
-    a { text-decoration: none; }
-
-    /* Navbar */
-    .nav { background: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 50; }
-    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 22px; font-weight: 900; color: #1e3a8a; letter-spacing: -0.5px; }
-    .logo span { color: #2563eb; }
-    .logo small { font-size: 11px; font-weight: 700; background: #eff6ff; color: #1d4ed8; padding: 2px 7px; border-radius: 6px; margin-left: 6px; vertical-align: middle; }
-    .nav-btn { background: #16a34a; color: #fff; padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; transition: opacity .2s; }
-    .nav-btn:hover { opacity: 0.9; }
-
-    /* Hero */
-    .hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; padding: 72px 20px 64px; text-align: center; }
-    .hero-inner { max-width: 840px; margin: 0 auto; }
-    .pill { display: inline-block; background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(125, 211, 252, 0.35); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 20px; }
-    .hero h1 { font-size: 40px; font-weight: 900; line-height: 1.18; margin-bottom: 18px; letter-spacing: -0.6px; }
-    .hero p { font-size: 18px; color: #cbd5e1; max-width: 700px; margin: 0 auto 30px; }
-    .cta-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 18px; }
-    .btn-primary { background: #2563eb; color: #fff; padding: 15px 28px; border-radius: 10px; font-size: 16px; font-weight: 800; box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35); transition: transform .15s; }
-    .btn-primary:hover { transform: translateY(-2px); background: #1d4ed8; }
-    .btn-wa { background: #16a34a; color: #fff; padding: 15px 26px; border-radius: 10px; font-size: 16px; font-weight: 700; transition: transform .15s; }
-    .btn-wa:hover { transform: translateY(-2px); background: #15803d; }
-    .meta-note { font-size: 13px; color: #94a3b8; margin-bottom: 24px; }
-
-    /* SmartScreen Box */
-    .smartscreen { max-width: 660px; margin: 0 auto; background: rgba(254, 243, 199, 0.12); border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 10px; padding: 12px 16px; font-size: 13px; color: #fde68a; text-align: left; }
-    .smartscreen strong { color: #fff; }
-
-    /* Sections */
-    .container { max-width: 1100px; margin: 0 auto; padding: 64px 20px; }
-    .section-title { text-align: center; font-size: 30px; font-weight: 800; color: #0f172a; margin-bottom: 10px; }
-    .section-sub { text-align: center; color: #64748b; font-size: 16px; max-width: 640px; margin: 0 auto 42px; }
-
-    /* Features Grid */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 20px; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04); position: relative; }
-    .card.new-feat { border-top: 3px solid #2563eb; }
-    .new-tag { position: absolute; top: 14px; right: 14px; background: #dbeafe; color: #1d4ed8; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
-    .icon { font-size: 28px; margin-bottom: 12px; display: inline-block; }
-    .card h3 { font-size: 17px; font-weight: 800; color: #1e3a8a; margin-bottom: 8px; }
-    .card p { font-size: 14px; color: #475569; }
-
-    /* Pricing / Offer Box */
-    .offer-wrap { background: #0f172a; color: #fff; border-radius: 18px; padding: 44px 28px; text-align: center; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15); }
-    .offer-wrap h2 { font-size: 28px; font-weight: 900; margin-bottom: 12px; }
-    .offer-wrap p { color: #cbd5e1; max-width: 650px; margin: 0 auto 24px; font-size: 16px; }
-    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px; }
-    .b-item { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; color: #e2e8f0; }
-
-    .pkg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; max-width: 920px; margin: 0 auto 28px; text-align: left; }
-    .pkg-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 12px; padding: 16px; }
-    .pkg-card h4 { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 2px; }
-    .pkg-card .pkg-sub { font-size: 12px; color: #94a3b8; margin-bottom: 10px; }
-    .pkg-card .pkg-old { font-size: 12px; color: #94a3b8; text-decoration: line-through; }
-    .pkg-card .pkg-price { font-size: 21px; font-weight: 900; color: #4ade80; }
-    .pkg-card .pkg-note { font-size: 11.5px; color: #cbd5e1; margin-top: 4px; }
-
-    footer { text-align: center; padding: 28px 20px; font-size: 13px; color: #64748b; border-top: 1px solid #e2e8f0; background: #fff; }
-
-    @media (max-width: 640px) {
-      .hero h1 { font-size: 29px; }
-      .hero p { font-size: 16px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PortföyX · Emlak ofisleri için Windows portföy programı</title>
+<meta name="description" content="İlanlarınızı, müşteri taleplerinizi, kira sözleşmelerinizi ve komisyon tahsilatınızı kendi Windows bilgisayarınızda yönetin. Aylık veya yıllık abonelik.">
+<link rel="canonical" href="https://sevket03.github.io/portfoyx/">
+<meta name="theme-color" content="#0f2740">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="PortföyX">
+<meta property="og:title" content="PortföyX · Emlak ofisinizin günlük işleri tek ekranda">
+<meta property="og:description" content="İlan, müşteri talebi, kira ve komisyon takibi. Kayıtlarınız kendi bilgisayarınızda durur.">
+<meta property="og:url" content="https://sevket03.github.io/portfoyx/">
+<meta property="og:image" content="https://sevket03.github.io/portfoyx/g/paylasim.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PortföyX ana ekranı ve “Emlak ofisinizin günlük işleri tek ekranda” başlığı">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="48x48" href="g/simge-48.png">
+<link rel="apple-touch-icon" href="g/simge-180.png">
+<link rel="stylesheet" href="stil.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PortföyX","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11","inLanguage":"tr","url":"https://sevket03.github.io/portfoyx/","image":"https://sevket03.github.io/portfoyx/g/paylasim.png","description":"Emlak ofisleri için ilan, müşteri talebi, kira ve komisyon takip programı."}</script>
 </head>
 <body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+ <div class="ic">
+  <a class="logo" href="index.html" aria-label="PortföyX ana sayfa">Portföy<b>X</b></a>
+  <nav aria-label="Bölümler"><a href="#ofiste">Ofiste</a><a href="#ozellikler">Özellikler</a><a href="#fiyatlar">Fiyatlar</a><a href="#sorular">Sorular</a></nav>
+  <a class="dugme ana" href="#iletisim">Bize yazın</a>
+ </div>
+</header>
 
-  <nav class="nav">
-    <div class="nav-inner">
-      <div class="logo">Portfoy<span>X</span> <small>v1.2.0</small></div>
-      <a class="nav-btn" href="https://api.whatsapp.com/send?phone=905446315086&text=Merhaba%2C%20PortfoyX%20v1.2.0%20hakkinda%20bilgi%20ve%20lisans%20fiyati%20almak%20istiyorum." target="_blank">WhatsApp İletişim</a>
-    </div>
-  </nav>
+<main id="icerik">
+<section class="giris">
+ <div class="ic">
+  <h1>Emlak ofisinizin günlük işleri tek ekranda.</h1>
+  <p class="ozet">İlanlarınızı, müşteri taleplerinizi, kira sözleşmelerinizi ve komisyonlarınızı kendi bilgisayarınızda yönetin.</p>
+  <div class="dugmeler">
+   <a class="dugme ana" href="https://wa.me/905446315086?text=Merhaba%2C%20Portf%C3%B6yX%20hakk%C4%B1nda%20bilgi%20almak%20ve%20ofisim%20i%C3%A7in%20uygun%20paketi%20%C3%B6%C4%9Frenmek%20istiyorum." target="_blank" rel="noopener">Tanıtım Talep Et</a>
+   <a class="dugme iki" href="#ofiste">Uygulamayı İncele</a>
+  </div>
+ </div>
+ <div class="sahne"><div class="ic">
+  <picture>
+   <source media="(max-width:719px)" srcset="g/ana-mobil-760.webp" width="760" height="880">
+   <img src="g/ana-1200.webp" srcset="g/ana-1200.webp 1200w, g/ana-2256.webp 2256w" sizes="(min-width:1240px) 1180px, 95vw" width="1200" height="798" alt="PortföyX ana ekranı: ciro özeti, arama, filtreler ve fotoğraflı ilan kartları" fetchpriority="high">
+  </picture>
+ </div></div>
+</section>
 
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="pill">v1.2.0 Yayında • Aylık Abonelik Yok • Çoklu PC Ofis Ağı</div>
-      <h1>Emlak Ofisiniz İçin İnternetsiz, Hızlı ve Güvenli Portföy Yönetimi</h1>
-      <p>Verileriniz sadece kendi bilgisayarınızda güvende kalır. Ofis logolu 11 mevzuat uyumlu sözleşme ve PDF broşür hazırlayın, danışman bilgisayarlarını otomatik eşitleyin ve net komisyon cironuzu tek ekrandan yönetin.</p>
+<div class="ic">
+ <p class="not">Programın gerçek ekranı. Bu sayfadaki ofis, kişiler, telefonlar ve tutarlar örnektir.</p>
+ <div class="yer">
+  <p><strong>Kayıtlar sizde</strong> İlan, müşteri ve komisyon bilgisi ofisinizdeki bilgisayarda durur. Bize gönderilmez.</p>
+  <p><strong>İnternet kesilse de çalışır</strong> Kayıt girmek, aramak, sunum yapmak ve broşür hazırlamak için bağlantı gerekmez.</p>
+  <p><strong>Windows için</strong> Windows 10 ve 11 yüklü bilgisayarlarda çalışır. Telefon ve Mac sürümü yoktur.</p>
+ </div>
+</div>
 
-      <div class="cta-group">
-        <a class="btn-primary" href="https://github.com/Sevket03/portfoyx/releases/download/v1.2.0/PortfoyX.Setup.1.2.0.exe">
-          ⬇ 7 Gün Ücretsiz İndir (v1.2.0)
-        </a>
-        <a class="btn-wa" href="https://api.whatsapp.com/send?phone=905446315086&text=Merhaba%2C%20PortfoyX%20v1.2.0%20lisansi%20almak%20istiyorum." target="_blank">
-          💬 WhatsApp'tan Bilgi Al
-        </a>
-      </div>
+<div id="ofiste" class="kirik">
+ <div class="ic baslik">
+  <h2>Ofiste bu beş an size tanıdık gelecek.</h2>
+  <p>Her birinde, programda o işin yapıldığı ekranı görüyorsunuz.</p>
+ </div>
 
-      <div class="meta-note">Windows 10 / 11 (64-bit) • 30 Saniyede Kurulum • Kredi Kartı Gerekmez</div>
+ <section class="an" aria-labelledby="an1"><div class="ic yan">
+  <div>
+   <h3 class="soru" id="an1">“Üç hafta önce altı satış yaptık. Kimden ne kadar komisyon kaldı?”</h3>
+   <p class="cevap">Satışı kapatırken toplam komisyonu yazarsınız. Gelen her ödemeyi tarihiyle eklersiniz. Kalan tutar ilanın üzerinde ve ofisin bekleyen komisyon toplamında görünür.</p>
+  </div>
+  <figure><picture><source media="(max-width:719px)" srcset="g/tahsilat-mobil-812.webp" width="812" height="1170"><img src="g/tahsilat-1100.webp" width="1100" height="1030" loading="lazy" alt="Komisyon penceresi: toplam 78.000 TL, tahsil edilen 28.000 TL, kalan 50.000 TL"></picture>
+   <figcaption>78.000 TL komisyonun 28.000 TL’si gelmiş, 50.000 TL’si bekliyor.</figcaption></figure>
+ </div></section>
+</div>
 
-      <div class="smartscreen">
-        <strong>Kurulum Notu:</strong> Windows ilk kurulumda <em>"Windows kişisel bilgisayarınızı korudu"</em> uyarısı verirse, penceredeki <strong>Ek Bilgi</strong> yazısına tıklayıp <strong>Yine de Çalıştır</strong> butonuna basmanız yeterlidir.
-      </div>
-    </div>
-  </header>
+<section class="an" aria-labelledby="an2"><div class="ic">
+ <div class="ustte">
+  <h3 class="soru" id="an2">Telefondaki müşteri: “Çiftlikköy’de 6 milyona kadar daire var mı?”</h3>
+  <p class="cevap">İlçeyi, türü ve en yüksek fiyatı yazın. Uyan ilanlar konuşma bitmeden önünüzde olur. Oda sayısına ve danışmana göre de süzebilirsiniz.</p>
+ </div>
+ <figure><picture>
+  <source media="(max-width:719px)" srcset="g/filtre-mobil-750.webp" width="750" height="680">
+  <img src="g/filtre-1600.webp" width="1600" height="794" loading="lazy" alt="Filtreler: Daire, Satılık, Çiftlikköy, en çok 6.000.000 TL. Sonuçta bir ilan listeleniyor"></picture>
+  <figcaption>Daire, satılık, Çiftlikköy, en çok 6.000.000 TL. Örnek ofiste bir ilan uyuyor.</figcaption></figure>
+</div></section>
 
-  <main class="container">
-    <h2 class="section-title">Sahadaki Emlakçı ve Ofis Yöneticileri İçin Tasarlandı</h2>
-    <p class="section-sub">Karmaşık menüler ve aylık kira maliyetleri olmadan tek kişilik ofislerden çok danışmanlı ekiplere kadar tüm süreci tek masaüstü programında toplayın.</p>
+<section class="an koyu" aria-labelledby="an3"><div class="ic">
+ <h3 class="soru" id="an3">Müşteri yanınıza oturdu. Özel notlarınız ekranda mı?</h3>
+ <p class="cevap">Müşteri Sunum Modu’nda yalnız ilanlar kalır. Mal sahibi, özel not ve komisyon bilgisi görünmez. Moddan çıkmak için sizin belirlediğiniz altı rakam gerekir.</p>
+ <div class="cift">
+  <figure><picture>
+   <source media="(max-width:719px)" srcset="g/sunum-mobil-750.webp" width="750" height="1200">
+   <img src="g/sunum-1100.webp" width="1100" height="809" loading="lazy" alt="Müşteri Sunum Modu: ofis logosu ve yalnız ilan bilgilerini gösteren portföy sayfası"></picture>
+   <figcaption>Müşterinin gördüğü portföy.</figcaption></figure>
+  <figure><img src="g/galeri-1100.webp" width="1100" height="809" loading="lazy" alt="Bir villanın 34 fotoğraflı galerisi, tam ekran ve 360 derece tur düğmeleri">
+   <figcaption>İlanın galerisi. Fotoğraflar tam ekran açılır, varsa 360 derece tur aynı yerdedir.</figcaption></figure>
+ </div>
+</div></section>
 
-    <div class="grid">
-      <div class="card new-feat">
-        <span class="new-tag">YENİ</span>
-        <span class="icon">📝</span>
-        <h3>11'li Kurumsal Sözleşme Stüdyosu</h3>
-        <p>Yer Gösterme, Satılık/Kiralık Yetkilendirme, Alım-Satım Kapora, Kira + Kefil, Tahliye Taahhüdü, Meslektaş Paylaşım ve KKİS dahil 11 şablonu ofis logonuzla tek tıkla Word ve PDF alın.</p>
-      </div>
-      <div class="card">
-        <span class="icon">📄</span>
-        <h3>Tek Tıkla PDF Portföy Broşürü</h3>
-        <p>Kendi ofis logonuz, Yetki Belge Numaranız, kırpmasız tüm fotoğraflar ve 2 sütunlu özellik tablosuyla saniyeler içinde kurumsal PDF sunum oluşturun.</p>
-      </div>
-      <div class="card new-feat">
-        <span class="new-tag">YENİ</span>
-        <span class="icon">🖥️</span>
-        <h3>Çoklu PC Ofis Ağı & Rol Ayrımı</h3>
-        <p>Danışman bilgisayarları ortak ağ klasöründen arka planda otomatik eşitlenir. Patron bilgisayarı tüm ofisi tek havuzda görürken her danışman yalnızca kendi kayıtlarını yönetir.</p>
-      </div>
-      <div class="card new-feat">
-        <span class="new-tag">YENİ</span>
-        <span class="icon">💰</span>
-        <h3>Patron Özel Net Komisyon & Ciro</h3>
-        <p>Kapanan satış ve kiralamalarda gerçekleşen işlem hacmi ile tahsil edilen net komisyon cirosunu, aylık kazancı ve danışman performansını yalnızca Patron bilgisayarında izleyin.</p>
-      </div>
-      <div class="card">
-        <span class="icon">🎯</span>
-        <h3>Akıllı Alıcı Eşleştirme</h3>
-        <p>Yeni bir portföy girdiğinizde "Alıcı Bul" butonuna basın; rehberinizdeki bütçe, oda ve konum kriterine uyan müşterileri anında listeleyip WhatsApp'tan yazın.</p>
-      </div>
-      <div class="card">
-        <span class="icon">🔒</span>
-        <h3>Müşteri Sunum Modu (KVKK)</h3>
-        <p>Müşteri yanınızdayken tek tıkla Sunum Modu'nu açın; mal sahibi telefonları, dip fiyatlar, net komisyon tutarları ve diğer alıcı kayıtları anında gizlensin.</p>
-      </div>
-      <div class="card new-feat">
-        <span class="new-tag">YENİ</span>
-        <span class="icon">🔔</span>
-        <h3>Kontrat & Yenileme Hatırlatıcısı</h3>
-        <p>Yayında, Kiralandı ve Satıldı renkli durum kartlarıyla portföyleri takip edin; kira kontratı bitişine 60 gün kala otomatik yenileme ve artış hatırlatması alın.</p>
-      </div>
-      <div class="card new-feat">
-        <span class="new-tag">YENİ</span>
-        <span class="icon">🔗</span>
-        <h3>Sosyal Medya Görseli & Paylaşım</h3>
-        <p>Portföy fotoğraflarından tek tıkla kare gönderi veya hikaye görseli üretin; hazır açıklama ve etiketlerle WhatsApp, Instagram ve Facebook'ta paylaşın.</p>
-      </div>
-    </div>
-  </main>
+<section class="an" aria-labelledby="an4"><div class="ic kira">
+ <div class="metin">
+  <h3 class="soru" id="an4">Kiracının kontratı bitiyor. Bunu sizden önce mal sahibi mi hatırlayacak?</h3>
+  <p class="cevap">Kiralamayı kapatırken kontrat tarihlerini yazarsınız. Bitişe yaklaşan sözleşme kartın üzerinde ve üstteki zilde görünür. Aranacak müşterileri de aynı listeye eklersiniz.</p>
+  <figure><picture><source media="(max-width:719px)" srcset="g/hatirlatma-mobil-812.webp" width="812" height="630"><img src="g/hatirlatma-1100.webp" width="1100" height="511" loading="lazy" alt="Hatırlatma listesi: tarihleriyle yapılacak aramalar"></picture>
+  <figcaption>Zile bastığınızda açılan hatırlatmalar.</figcaption></figure>
+ </div>
+ <figure class="dar"><img src="g/kira-694.webp" width="694" height="1330" loading="lazy" alt="Kiralanan daire kartı: kontrat bitişine 25 gün kaldığını gösteren yenileme uyarısı"></figure>
+</div></section>
 
-  <section class="container" style="padding-top: 0;">
-    <div class="offer-wrap">
-      <h2>Önce 7 Gün Ücretsiz Kullanın, Memnun Kalırsanız Lisanslayın</h2>
-      <p>Deneme süresinde tüm özellikler kısıtlamasız açıktır. Süre dolduğunda girdiğiniz hiçbir ilan veya müşteri kaydı silinmez; tek seferlik ömür boyu lisans anahtarınızı girerek kaldığınız yerden devam edersiniz.</p>
+<section class="an kirik" aria-labelledby="an5"><div class="ic yan">
+ <div>
+  <h3 class="soru" id="an5">Yeni bir villa geldi. “Bunu geçen hafta biri istemişti ama kim?”</h3>
+  <p class="cevap">Arayan müşterinin ne istediğini bir kez yazın. İlan kartındaki Eşleştir düğmesi tür, bütçe, konum ve odaya bakarak uyan müşterileri sıralar, uymayan ölçütü de söyler.</p>
+ </div>
+ <figure><picture><source media="(max-width:719px)" srcset="g/eslesme-mobil-812.webp" width="812" height="530"><img src="g/eslesme-villa-1128.webp" width="1128" height="460" loading="lazy" alt="Müşteri eşleştirme: villaya dört ölçütün dördü uyan bir müşteri"></picture>
+  <figcaption>Yüzde, belirtilen ölçütlerin ne kadarının karşılandığını gösterir. Satış olasılığı değildir.</figcaption></figure>
+</div></section>
 
-      <div class="badges">
-        <span class="b-item">✓ Aylık / Yıllık Aidat Yok</span>
-        <span class="b-item">✓ Tam Yerel Veri Güvenliği</span>
-        <span class="b-item">✓ İnternetsiz Çalışır</span>
-        <span class="b-item">✓ Ömür Boyu Tek Ödeme</span>
-      </div>
+<section id="ozellikler" class="liste"><div class="ic">
+ <h2>Programda neler var?</h2>
+ <dl>
+  <div><dt>Komisyon ve ciro</dt><dd>Kısmi tahsilat, bekleyen alacak, satış hacmi ve kira bedelleri. Ay, tarih aralığı ve danışman bazında özet.</dd></div>
+  <div><dt>İlan, mal sahibi ve müşteri</dt><dd>Fotoğraf galerisi, video, 360 derece görüntü, ilan tarihleri, müşteri talepleri ve ilanla talebi eşleştirme. Kapanan işler arşivde fiyatı ve tarihiyle durur.</dd></div>
+  <div><dt>Kira kontratları</dt><dd>Başlangıç ve bitiş tarihleri, yenileme uyarısı, yapılacaklar için hatırlatma listesi.</dd></div>
+  <div><dt>Müşteriye verilenler</dt><dd>Logolu PDF broşür, Instagram için kare ve hikâye görselleri, müşteri sunum modu.</dd></div>
+  <div><dt>Sözleşme taslakları</dt><dd>Yer gösterme, satılık ve kiralık yetki, kapora, kira, tahliye ve meslektaş paylaşımı için Word taslakları. İmzadan önce bir hukukçuya gösterin.</dd></div>
+  <div><dt>Ekip ve ofis</dt><dd>Danışman bilgisayarları ofis ağındaki ortak klasörle eşitlenir. Ayrılan çalışanın portföyü başka bir danışmana devredilir.</dd></div>
+  <div><dt>Yedek</dt><dd>Şifreli yedek dosyası ve kurtarma anahtarı. Yeni bilgisayarda ikisiyle kayıtlarınızı geri yüklersiniz.</dd></div>
+ </dl>
+</div></section>
 
-      <div class="pkg-grid">
-        <div class="pkg-card">
-          <h4>1 Kişilik Paket</h4>
-          <div class="pkg-sub">1 Patron Bilgisayarı</div>
-          <div class="pkg-old">Liste: 8.000 TL</div>
-          <div class="pkg-price">5.000 TL</div>
-          <div class="pkg-note">Tek seferlik • 1 yıl güncelleme dahil</div>
-        </div>
-        <div class="pkg-card">
-          <h4>3 Kişilik Paket</h4>
-          <div class="pkg-sub">1 Patron + 2 Çalışan PC</div>
-          <div class="pkg-old">Liste: 16.000 TL</div>
-          <div class="pkg-price">10.000 TL</div>
-          <div class="pkg-note">Tek seferlik • Ortak ağ eşitleme</div>
-        </div>
-        <div class="pkg-card">
-          <h4>5 Kişilik Paket</h4>
-          <div class="pkg-sub">1 Patron + 4 Çalışan PC</div>
-          <div class="pkg-old">Liste: 24.000 TL</div>
-          <div class="pkg-price">15.000 TL</div>
-          <div class="pkg-note">Tek seferlik • Ortak ağ eşitleme</div>
-        </div>
-        <div class="pkg-card">
-          <h4>10 Kişilik Paket</h4>
-          <div class="pkg-sub">1 Patron + 9 Çalışan PC</div>
-          <div class="pkg-old">Liste: 32.000 TL</div>
-          <div class="pkg-price">20.000 TL</div>
-          <div class="pkg-note">Tek seferlik • Ortak ağ eşitleme</div>
-        </div>
-      </div>
+<section class="cikti kirik" aria-labelledby="cikti"><div class="ic">
+ <img class="brosur" src="g/brosur-709.webp" width="709" height="1002" loading="lazy" alt="Programdan alınan bir sayfalık, ofis logolu ilan broşürü">
+ <div class="sag">
+  <h2 id="cikti">İlanı bir kez girin. Broşürü de paylaşım görseli de hazır olsun.</h2>
+  <p class="cevap">Broşür ve paylaşım görselleri ilandaki bilgilerden hazırlanır, üzerine ofisinizin logosu gelir. Görseli bilgisayara kaydeder, Instagram’da kendiniz paylaşırsınız.</p>
+  <div class="uc">
+   <figure><img src="g/kare-klasik-640.webp" width="640" height="640" loading="lazy" alt="Klasik şablonla hazırlanmış villa ilanı görseli"><figcaption>Klasik</figcaption></figure>
+   <figure><img src="g/kare-minimal-640.webp" width="640" height="640" loading="lazy" alt="Minimal şablonla hazırlanmış villa ilanı görseli"><figcaption>Minimal</figcaption></figure>
+   <figure><img src="g/kare-prestij-640.webp" width="640" height="640" loading="lazy" alt="Prestij şablonla hazırlanmış villa ilanı görseli"><figcaption>Prestij</figcaption></figure>
+  </div>
+ </div>
+</div></section>
 
-      <div class="cta-group" style="margin-bottom: 0;">
-        <a class="btn-primary" href="https://github.com/Sevket03/portfoyx/releases/download/v1.2.0/PortfoyX.Setup.1.2.0.exe">
-          ⬇ Hemen Ücretsiz Dene (v1.2.0)
-        </a>
-        <a class="btn-wa" href="https://api.whatsapp.com/send?phone=905446315086&text=Merhaba%2C%20PortfoyX%20v1.2.0%20omur%20boyu%20lisans%20paketi%20almak%20istiyorum." target="_blank">
-          💬 WhatsApp'tan Lisans Al
-        </a>
-      </div>
-    </div>
-  </section>
+<section class="veri koyu" aria-labelledby="veri">
+ <img class="foto" src="g/ofis-1600.webp" srcset="g/ofis-800.webp 800w, g/ofis-1600.webp 1600w" sizes="(min-width:960px) 50vw, 100vw" width="1600" height="1066" loading="lazy" alt="Pencere kenarında iki bilgisayarlı bir ofis masası">
+ <div class="metin">
+  <h2 id="veri">Kayıtlarınız ofisinizde kalır.</h2>
+  <p class="cevap">Kayıtlar bizim sunucumuzda değil, sizin bilgisayarınızda tutulur. Bizde bir kopyası olmadığı için yedeği de siz alırsınız. İlk yedeği kurulumda birlikte alırız.</p>
+  <div class="iki">
+   <div><h3>İnternet gerekmez</h3><ul><li>Kayıt, arama ve eşleştirme</li><li>Sunum, broşür ve görsel</li><li>Komisyon ve kontrat takibi</li><li>Ofis içi ağ üzerinden eşitleme</li></ul></div>
+   <div><h3>İnternet gerekir</h3><ul><li>WhatsApp’tan müşteriye yazmak</li><li>Hazırladığınız görseli paylaşmak</li><li>Lisans dosyanızı bizden almak</li></ul></div>
+  </div>
+ </div>
+</section>
 
-  <footer>
-    © 2026 PortfoyX — Profesyonel Masaüstü Emlak Portföy ve Sözleşme Yönetimi
-  </footer>
+<section id="fiyatlar" class="fiyat"><div class="ic">
+ <h2>Paketler yalnız bilgisayar sayısına göre ayrılır.</h2>
+ <table>
+  <thead><tr><th scope="col">Paket</th><th scope="col">Bilgisayar</th><th scope="col">Aylık</th><th scope="col">Yıllık</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Bireysel</th><td class="pc">1 bilgisayar</td><td class="tl" data-ad="Aylık">1.490 TL</td><td class="tl" data-ad="Yıllık">14.900 TL</td></tr>
+   <tr><th scope="row">Profesyonel</th><td class="pc">3 bilgisayara kadar</td><td class="tl" data-ad="Aylık">2.490 TL</td><td class="tl" data-ad="Yıllık">24.900 TL</td></tr>
+   <tr><th scope="row">Business</th><td class="pc">5 bilgisayara kadar</td><td class="tl" data-ad="Aylık">3.990 TL</td><td class="tl" data-ad="Yıllık">39.900 TL</td></tr>
+   <tr><th scope="row">Kurumsal</th><td class="pc">10 bilgisayara kadar</td><td class="tl" data-ad="Aylık">5.990 TL</td><td class="tl" data-ad="Yıllık">59.900 TL</td></tr>
+  </tbody>
+ </table>
+ <div class="ek"><p>Yıllık ödemede on iki ay için on aylık ücret ödersiniz.</p><p>Programdaki özellikler bütün paketlerde aynıdır. Fiyatlar ofis başınadır.</p></div>
+</div></section>
 
+<section id="sorular" class="sss kirik"><div class="ic">
+ <h2>Satın almadan önce sorulanlar</h2>
+ <div class="sag">
+  <details open><summary>İnternetsiz çalışır mı?</summary><p>Evet. İlan ve müşteri kaydı, arama, sunum, broşür ve komisyon takibi internetsiz çalışır. WhatsApp’tan yazmak ve görsel paylaşmak için internet gerekir.</p></details>
+  <details><summary>Verilerim nerede duruyor?</summary><p>Ofisinizdeki bilgisayarda. Birden fazla bilgisayar kullanıyorsanız ofis ağınızdaki ortak klasörde de eşitleme kopyaları bulunur. Kayıtlarınız bize gönderilmez. Bilgisayarınızı Windows parolasıyla korumanızı öneririz.</p></details>
+  <details><summary>Bilgisayarım bozulursa ne olur?</summary><p>Yedek dosyanız ve kurtarma anahtarınızla yeni bilgisayarda kayıtlarınızı geri yüklersiniz. Yedekten sonra girilen kayıtlar geri gelmez. Bu yüzden haftada en az bir yedek almanızı öneririz.</p></details>
+  <details><summary>Yedeklemeyi kim yapıyor?</summary><p>Siz. Yönetim menüsündeki Yedek Al ile harici bir diske kaydedersiniz. Yedeği ve kurtarma anahtarını ayrı yerlerde saklamanız gerekir. İlk seferini kurulumda birlikte yaparız.</p></details>
+  <details><summary>Birden fazla bilgisayarda kullanabilir miyim?</summary><p>Evet. Paketinize göre 3, 5 veya 10 bilgisayar aynı ofise bağlanır. Bilgisayarların aynı ağdaki ortak klasöre erişmesi gerekir.</p></details>
+  <details><summary>Çalışanım ayrılırsa kayıtları ne olur?</summary><p>Erişimini kapatır, ilan ve müşterilerini başka bir danışmana devredersiniz. İlanı ilk kimin eklediği kayıtta kalır.</p></details>
+  <details><summary>Bilgisayarımı değiştirirsem?</summary><p>Lisans bilgisayara özeldir. Yeni bilgisayar için bize yazarsınız, yeni lisans dosyanızı göndeririz, kayıtlarınızı yedekten açarsınız.</p></details>
+  <details><summary>Telefonda veya Mac’te çalışır mı?</summary><p>Hayır. Program yalnız Windows 10 ve 11 bilgisayarlarda çalışır.</p></details>
+  <details><summary>İlanlarımı ilan sitelerine gönderir mi?</summary><p>Hayır. İlan sitelerine otomatik gönderim yoktur. İlan metnini ve görsellerini siz yüklersiniz.</p></details>
+  <details><summary>Aboneliğim biterse kayıtlarım silinir mi?</summary><p>Silinmez. Kayıtlarınızı okumaya, dışa aktarmaya ve yedeklemeye devam edersiniz. Yeni kayıt girişi yenilemeyle açılır.</p></details>
+  <details><summary>Kurulumda yardım ediyor musunuz?</summary><p>Evet. Kurulumu, ofis bilgilerinizi ve ilk yedeği birlikte tamamlarız.</p></details>
+ </div>
+</div></section>
+
+<img class="serit" src="g/sahil-1600.webp" srcset="g/sahil-800.webp 800w, g/sahil-1600.webp 1600w" sizes="100vw" width="1600" height="733" loading="lazy" alt="Deniz kıyısında kiremit çatılı konutlar">
+<section id="iletisim" class="son"><div class="ic">
+ <h2>Kendi ofisinize uyar mı, birlikte bakalım.</h2>
+ <p>Örnek ofis üzerinde programı gösterelim. Bilgisayar sayınızı ve en çok zorlandığınız işi yazmanız yeterli.</p>
+ <div class="dugmeler">
+  <a class="dugme ana" href="https://wa.me/905446315086?text=Merhaba%2C%20Portf%C3%B6yX%20hakk%C4%B1nda%20bilgi%20almak%20ve%20ofisim%20i%C3%A7in%20uygun%20paketi%20%C3%B6%C4%9Frenmek%20istiyorum." target="_blank" rel="noopener">WhatsApp’tan yazın</a>
+  <a class="dugme iki" href="https://www.instagram.com/portfoyx.emlak/" target="_blank" rel="noopener">Instagram: portfoyx.emlak</a>
+ </div>
+</div></section>
+</main>
+
+<footer class="alt"><div class="ic">
+ <p>PortföyX, emlak ofisleri için Windows masaüstü programı. Bu sitede çerez, form ve ziyaretçi takibi yoktur.</p>
+ <p>Fotoğraflar temsilidir. Kaynak: <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven</a>, CC0.</p>
+</div></footer>
 </body>
 </html>
